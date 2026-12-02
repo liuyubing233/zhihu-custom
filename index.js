@@ -745,10 +745,32 @@
       const NAME_ARTICLE = ".Post-NormalSub>div,.zhuanlan .Post-Row-Content,.zhuanlan .css-pi1fiy";
       const NAME_USER_HOME = '#ProfileHeader,[itemprop="people"] .Profile-main';
       const NAME_COLLECTION = ".CollectionsDetailPage";
-      const xxxWidth = `${NAME_HOME}{width: ${versionSizeHome}!important;}${NAME_ANSWER}{width: ${versionSizeAnswer}!important;margin: 0 auto; padding: 0;}${NAME_ARTICLE}{width: ${versionSizeArticle}!important;}.zhuanlan .Post-SideActions{right: ${!versionArticleIsPercent ? `calc(50vw - ${+(versionArticle || "1000") / 2 + 150}px)` : `calc(50vw - ${+(versionArticlePercent || "70") / 2}vw + 150px)`}}${NAME_USER_HOME}{width: ${versionSizeUserHome}!important;}${NAME_COLLECTION}{width: ${versionSizeCollection}!important}${NAME_HOME},${NAME_ANSWER},${NAME_ARTICLE},${NAME_USER_HOME},${NAME_COLLECTION},.${CLASS_ZHIHU_COMMENT_DIALOG},.Topstory-body .${CLASS_ZHIHU_COMMENT_DIALOG},.PostIndex-body .${CLASS_ZHIHU_COMMENT_DIALOG}{min-width: ${VERSION_MIN_WIDTH}px!important;}` + fnReturnStr(
-        `.Topstory-body .${CLASS_ZHIHU_COMMENT_DIALOG}{width: ${versionSizeHome}!important;max-width:100vw;}.PostIndex-body .${CLASS_ZHIHU_COMMENT_DIALOG}{width: ${versionSizeArticle}!important;max-width:100vw;}` + fnReturnStr(`.${CLASS_ZHIHU_COMMENT_DIALOG}{width: ${versionSizeAnswer}!important;max-width:100vw;}`, location.pathname.includes("question")) + fnReturnStr(`.${CLASS_ZHIHU_COMMENT_DIALOG}{width: ${versionSizeCollection}!important;max-width:100vw;}`, location.pathname.includes("collection")) + fnReturnStr(`.${CLASS_ZHIHU_COMMENT_DIALOG}{width: ${versionSizeUserHome}!important;max-width:100vw;}`, location.pathname.includes("people")),
-        commitModalSizeSameVersion
-      );
+      const xxxWidth =
+        `
+        ${NAME_HOME}{width:${versionSizeHome}!important;}
+        ${NAME_ANSWER}{width:${versionSizeAnswer}!important;margin:0 auto;padding:0;}
+        ${NAME_ARTICLE}{width:${versionSizeArticle}!important;}
+        .zhuanlan .Post-content{
+          --container-main-column-width:${versionSizeArticle}!important;
+          --container-width:calc(var(--container-main-column-width) + var(--container-main-column-padding-x, 0px) * 2 + var(--right-sidebar-width, 296px) + var(--container-gap, 10px))!important;
+        }
+        .zhuanlan .Post-SideActions{right:${!versionArticleIsPercent ? `calc(50vw - ${+(versionArticle || '1000') / 2 + 150}px)` : `calc(50vw - ${+(versionArticlePercent || '70') / 2}vw + 150px)`
+        };}
+        ${NAME_USER_HOME}{width:${versionSizeUserHome}!important;}
+        ${NAME_COLLECTION}{width:${versionSizeCollection}!important;}
+        ${NAME_HOME},${NAME_ANSWER},${NAME_ARTICLE},${NAME_USER_HOME},${NAME_COLLECTION},
+        .${CLASS_ZHIHU_COMMENT_DIALOG},.Topstory-body .${CLASS_ZHIHU_COMMENT_DIALOG},.PostIndex-body .${CLASS_ZHIHU_COMMENT_DIALOG}{
+          min-width:${VERSION_MIN_WIDTH}px!important;
+        }
+      ` +
+        fnReturnStr(
+          `.Topstory-body .${CLASS_ZHIHU_COMMENT_DIALOG}{width:${versionSizeHome}!important;max-width:100vw;}
+        .PostIndex-body .${CLASS_ZHIHU_COMMENT_DIALOG}{width:${versionSizeArticle}!important;max-width:100vw;}` +
+          fnReturnStr(`.${CLASS_ZHIHU_COMMENT_DIALOG}{width:${versionSizeAnswer}!important;max-width:100vw;}`, location.pathname.includes('question')) +
+          fnReturnStr(`.${CLASS_ZHIHU_COMMENT_DIALOG}{width:${versionSizeCollection}!important;max-width:100vw;}`, location.pathname.includes('collection')) +
+          fnReturnStr(`.${CLASS_ZHIHU_COMMENT_DIALOG}{width:${versionSizeUserHome}!important;max-width:100vw;}`, location.pathname.includes('people')),
+          commitModalSizeSameVersion,
+        );
       const xxxHiddenListArticleTopImg = zoomImageHeight === "1" /* 开启 */ || zoomImageType === "2" /* 自定义尺寸 */ ? ".ContentItem .css-75aco3{display: none;}" : "";
       const xxxImage = `img.lazy,img.origin_image,.GifPlayer img,.ArticleItem-image,.ztext figure .content_image,.ztext figure .origin_image,.TitleImage{${(zoomImageHeight === "1" /* 开启 */ ? `max-height: ${zoomImageHeightSize}px!important;width: auto!important;` : "") || (zoomImageType === "2" /* 自定义尺寸 */ ? `width: ${zoomImageSize}px!important;cursor: zoom-in!important;max-width: 100%!important;` : "")}}` + xxxHiddenListArticleTopImg;
       const xxxVideo = `.ZVideoItem>div:first-of-type{${fnReturnStr(`width: ${zoomListVideoSize}px!important;`, zoomListVideoType === "2" /* 自定义尺寸 */)}}`;
@@ -4121,7 +4143,7 @@
         {
           label: "文章标题图片",
           value: "hiddenZhuanlanTitleImage",
-          css: ".zhuanlan .Post-Row-Content-left-article .css-1ac3ifk{display: none!important;}"
+          css: ".zhuanlan .Post-content .css-1ac3ifk{display: none!important;}"
         },
         {
           label: "文章所属专栏",
